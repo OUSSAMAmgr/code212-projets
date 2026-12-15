@@ -1,0 +1,7 @@
+Règle : {"metrique": "latence p95 de GET /soumissions", "seuil_p95_ms": 200, "duree_observation_s": 60, "min_requetes": 300, "max_taux_erreur": 0.01}
+Mesure de la version stable (http://127.0.0.1:18081) pendant 60 s…
+  {"url": "http://127.0.0.1:18081/soumissions", "duree_s": 60, "concurrence": 4, "requetes": 19209, "erreurs": 0, "taux_erreur": 0.0, "p50_ms": 8.8, "p95_ms": 28.4, "max_ms": 663.5}
+Mesure de la version candidate (http://127.0.0.1:18082) pendant 60 s…
+  {"url": "http://127.0.0.1:18082/soumissions", "duree_s": 60, "concurrence": 4, "requetes": 15762, "erreurs": 1108, "taux_erreur": 0.0703, "p50_ms": 13.7, "p95_ms": 34.1, "max_ms": 156.8}
+Décision : INTERROMPRE la candidate | taux d'erreur 0.0703
+Après décision : stable accessible=True, candidate accessible=False

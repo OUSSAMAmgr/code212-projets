@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Chantier 05 — Mesures stable / candidate et décision (SIMULATION du déploiement progressif)</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#F5F6F2;color:#1B2433;margin:32px}
+h1{font-size:26px;margin:0 0 4px} .st{color:#4A5568;margin:0 0 20px;font-size:15px}
+h2{font-size:17px;margin:22px 0 8px;color:#0F7C70}
+pre{background:#0E1726;color:#E6ECF3;padding:16px 18px;border-radius:10px;font:14px/1.5 Consolas,monospace;
+white-space:pre-wrap;word-break:break-all;margin:0}
+.ok{color:#4FD1C1;font-weight:bold} .ko{color:#FF9B6A;font-weight:bold} .add{color:#7EE787} .del{color:#FF9B9B}
+</style></head><body><h1>Chantier 05 — Mesures stable / candidate et décision (SIMULATION du déploiement progressif)</h1><p class="st">Mode réellement exécuté : deux conteneurs locaux de la même image (build #8) sous la même charge, sans cluster. Règle fixée avant mesure : p95 de GET /soumissions ≤ 200 ms sur 60 s, ≥ 300 requêtes, erreurs &lt; 1 %.</p><h2>Cas 1 — candidate saine (build #8, DELAI_MS=0) face à la stable (build #6)</h2><pre>Règle : {&quot;metrique&quot;: &quot;latence p95 de GET /soumissions&quot;, &quot;seuil_p95_ms&quot;: 200, &quot;duree_observation_s&quot;: 60, &quot;min_requetes&quot;: 300, &quot;max_taux_erreur&quot;: 0.01, &quot;charge&quot;: &quot;4 clients, pause 0.05 s entre requêtes, identique pour les deux versions&quot;}
+Mesure de la version stable (http://127.0.0.1:18081) pendant 60 s…
+  {&quot;url&quot;: &quot;http://127.0.0.1:18081/soumissions&quot;, &quot;duree_s&quot;: 60, &quot;concurrence&quot;: 4, &quot;pause_s&quot;: 0.05, &quot;requetes&quot;: 3634, &quot;erreurs&quot;: 0, &quot;taux_erreur&quot;: 0.0, &quot;p50_ms&quot;: 13.3, &quot;p95_ms&quot;: 30.9, &quot;max_ms&quot;: 211.4}
+Mesure de la version candidate (http://127.0.0.1:18082) pendant 60 s…
+  {&quot;url&quot;: &quot;http://127.0.0.1:18082/soumissions&quot;, &quot;duree_s&quot;: 60, &quot;concurrence&quot;: 4, &quot;pause_s&quot;: 0.05, &quot;requetes&quot;: 3648, &quot;erreurs&quot;: 0, &quot;taux_erreur&quot;: 0.0, &quot;p50_ms&quot;: 12.2, &quot;p95_ms&quot;: 35.2, &quot;max_ms&quot;: 138.1}
+<span class="ok">Décision : PROMOUVOIR la candidate | tous les critères respectés</span>
+Après décision : stable accessible=True, candidate accessible=True</pre><h2>Cas 2 — candidate dégradée (même image, DELAI_MS=300) face à la stable</h2><pre>Règle : {&quot;metrique&quot;: &quot;latence p95 de GET /soumissions&quot;, &quot;seuil_p95_ms&quot;: 200, &quot;duree_observation_s&quot;: 60, &quot;min_requetes&quot;: 300, &quot;max_taux_erreur&quot;: 0.01, &quot;charge&quot;: &quot;4 clients, pause 0.05 s entre requêtes, identique pour les deux versions&quot;}
+Mesure de la version stable (http://127.0.0.1:18081) pendant 60 s…
+  {&quot;url&quot;: &quot;http://127.0.0.1:18081/soumissions&quot;, &quot;duree_s&quot;: 60, &quot;concurrence&quot;: 4, &quot;pause_s&quot;: 0.05, &quot;requetes&quot;: 3659, &quot;erreurs&quot;: 0, &quot;taux_erreur&quot;: 0.0, &quot;p50_ms&quot;: 12.4, &quot;p95_ms&quot;: 31.7, &quot;max_ms&quot;: 205.0}
+Mesure de la version candidate (http://127.0.0.1:18082) pendant 60 s…
+  {&quot;url&quot;: &quot;http://127.0.0.1:18082/soumissions&quot;, &quot;duree_s&quot;: 60, &quot;concurrence&quot;: 4, &quot;pause_s&quot;: 0.05, &quot;requetes&quot;: 656, &quot;erreurs&quot;: 0, &quot;taux_erreur&quot;: 0.0, &quot;p50_ms&quot;: 314.2, &quot;p95_ms&quot;: 334.9, &quot;max_ms&quot;: 379.2}
+<span class="ko">Décision : INTERROMPRE la candidate | p95 334.9 ms &gt; seuil 200 ms</span>
+Après décision : stable accessible=True, candidate accessible=False
+code212-candidate Exited (143) 2 seconds ago
+code212-recette Up 10 minutes (healthy)
+code212-jenkins Up 52 minutes
+code212-registry Up About an hour</pre></body></html>

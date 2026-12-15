@@ -1,0 +1,11 @@
+Règle : {"metrique": "latence p95 de GET /soumissions", "seuil_p95_ms": 200, "duree_observation_s": 60, "min_requetes": 300, "max_taux_erreur": 0.01, "charge": "4 clients, pause 0.05 s entre requêtes, identique pour les deux versions"}
+Mesure de la version stable (http://127.0.0.1:18081) pendant 60 s…
+  {"url": "http://127.0.0.1:18081/soumissions", "duree_s": 60, "concurrence": 4, "pause_s": 0.05, "requetes": 3659, "erreurs": 0, "taux_erreur": 0.0, "p50_ms": 12.4, "p95_ms": 31.7, "max_ms": 205.0}
+Mesure de la version candidate (http://127.0.0.1:18082) pendant 60 s…
+  {"url": "http://127.0.0.1:18082/soumissions", "duree_s": 60, "concurrence": 4, "pause_s": 0.05, "requetes": 656, "erreurs": 0, "taux_erreur": 0.0, "p50_ms": 314.2, "p95_ms": 334.9, "max_ms": 379.2}
+Décision : INTERROMPRE la candidate | p95 334.9 ms > seuil 200 ms
+Après décision : stable accessible=True, candidate accessible=False
+code212-candidate Exited (143) 2 seconds ago
+code212-recette Up 10 minutes (healthy)
+code212-jenkins Up 52 minutes
+code212-registry Up About an hour
