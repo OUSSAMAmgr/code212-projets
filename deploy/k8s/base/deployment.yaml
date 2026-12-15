@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: code212-projets
+  labels:
+    app: code212-projets
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: code212-projets
+  template:
+    metadata:
+      labels:
+        app: code212-projets
+    spec:
+      containers:
+        - name: service
+          # Remplacée par l'overlay : l'image est toujours déclarée par digest, jamais par tag.
+          image: code212-projets
+          ports:
+            - containerPort: 8080
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
