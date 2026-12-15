@@ -35,8 +35,8 @@ public final class FournisseurResultatBuild implements AutoCloseable {
     }
 
     static String versJson(ResultatBuild r) {
-        // C02 demo rouge : le fournisseur ne publie plus le champ commit.
-        return "{\"buildNumber\":" + r.buildNumber() + ",\"passed\":" + r.passed() + "}";
+        return "{\"commit\":\"" + r.commit() + "\",\"buildNumber\":" + r.buildNumber()
+            + ",\"passed\":" + r.passed() + "}";
     }
 
     private void repondre(HttpExchange echange) throws IOException {
