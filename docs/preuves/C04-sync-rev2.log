@@ -1,0 +1,6 @@
+Révision Git de configuration : e211e572848acff3f2aa943a7bc9b02db212cba5
+Dernier commit de l'overlay   : e211e572848acff3f2aa943a7bc9b02db212cba5
+Image déclarée                : localhost:5000/code212-projets@sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d
+Image réellement lancée       : localhost:5000/code212-projets@sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d
+Santé /health                 : ok
+Résultat de recette           : READY

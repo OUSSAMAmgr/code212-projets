@@ -1,0 +1,4 @@
+72e9580 C04 retour arriere : Revert revision 2, l'overlay revient au digest du build #6
+e211e57 C04 recette revision 2 : digest du build #8 (proposition GitOps archivee par Jenkins apres verification)
+74dda06 C04 recette revision 1 : overlay par digest du build #6 (image verifiee au chantier 03)
+b8818a2 C03 demo vert : candidate retablie (image du build) ; C04 : proposition GitOps generee apres verification du digest

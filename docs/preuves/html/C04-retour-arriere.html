@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Chantier 04 — Retour à l’image précédente</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#F5F6F2;color:#1B2433;margin:32px}
+h1{font-size:26px;margin:0 0 4px} .st{color:#4A5568;margin:0 0 20px;font-size:15px}
+h2{font-size:17px;margin:22px 0 8px;color:#0F7C70}
+pre{background:#0E1726;color:#E6ECF3;padding:16px 18px;border-radius:10px;font:14px/1.5 Consolas,monospace;
+white-space:pre-wrap;word-break:break-all;margin:0}
+.ok{color:#4FD1C1;font-weight:bold} .ko{color:#FF9B6A;font-weight:bold} .add{color:#7EE787} .del{color:#FF9B9B}
+</style></head><body><h1>Chantier 04 — Retour à l’image précédente</h1><p class="st">git revert de la révision 2, puis nouvelle synchronisation et contrôle de santé (simulé, sans cluster).</p><h2>Historique Git de la configuration</h2><pre>72e9580 C04 retour arriere : Revert revision 2, l&#x27;overlay revient au digest du build #6
+e211e57 C04 recette revision 2 : digest du build #8 (proposition GitOps archivee par Jenkins apres verification)
+74dda06 C04 recette revision 1 : overlay par digest du build #6 (image verifiee au chantier 03)
+b8818a2 C03 demo vert : candidate retablie (image du build) ; C04 : proposition GitOps generee apres verification du digest</pre><h2>Diff du revert (overlay de recette)</h2><pre><span class="del">-  code212/revision-applicative: &quot;b8818a20374bf2419902c190107d4ccdc9049322&quot;</span>
+<span class="del">-  code212/build: &quot;8&quot;</span>
+<span class="add">+  code212/revision-applicative: &quot;5592a88495c6fe20874a1bdb250645e1fc0c7260&quot;</span>
+<span class="add">+  code212/build: &quot;6&quot;</span>
+<span class="del">-    digest: sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d</span>
+<span class="add">+    digest: sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70</span></pre><h2>Synchronisation après retour arrière (commit 72e9580)</h2><pre>Révision Git de configuration : 72e9580b1c8bc50979023be0dcc8f59275fe9056
+Dernier commit de l&#x27;overlay   : 72e9580b1c8bc50979023be0dcc8f59275fe9056
+Image déclarée                : localhost:5000/code212-projets@sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70
+Image réellement lancée       : localhost:5000/code212-projets@sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70
+Santé /health                 : ok
+<span class="ok">Résultat de recette           : READY</span></pre></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Chantier 04 — Révisions GitOps de la recette (mode sans cluster, simulé)</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#F5F6F2;color:#1B2433;margin:32px}
+h1{font-size:26px;margin:0 0 4px} .st{color:#4A5568;margin:0 0 20px;font-size:15px}
+h2{font-size:17px;margin:22px 0 8px;color:#0F7C70}
+pre{background:#0E1726;color:#E6ECF3;padding:16px 18px;border-radius:10px;font:14px/1.5 Consolas,monospace;
+white-space:pre-wrap;word-break:break-all;margin:0}
+.ok{color:#4FD1C1;font-weight:bold} .ko{color:#FF9B6A;font-weight:bold} .add{color:#7EE787} .del{color:#FF9B9B}
+</style></head><body><h1>Chantier 04 — Révisions GitOps de la recette (mode sans cluster, simulé)</h1><p class="st">Synchronisation simulée par scripts/gitops_sync.py (kubectl kustomize hors ligne + docker run par digest). Révision 1 = build #6, révision 2 = build #8.</p><h2>Révision 1 (commit 74dda06) — digest du build #6</h2><pre>Révision Git de configuration : 74dda06c7ed0ff8091c41e88048eb2174aceadc6
+Dernier commit de l&#x27;overlay   : 74dda06c7ed0ff8091c41e88048eb2174aceadc6
+Image déclarée                : localhost:5000/code212-projets@sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70
+Image réellement lancée       : localhost:5000/code212-projets@sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70
+Santé /health                 : ok
+<span class="ok">Résultat de recette           : READY</span></pre><h2>Modification Git proposée par Jenkins (build #8) puis intégrée</h2><pre>diff --git a/deploy/k8s/overlays/recette/kustomization.yaml b/deploy/k8s/overlays/recette/kustomization.yaml
+index 59b68ec..b2c3a11 100644
+--- a/deploy/k8s/overlays/recette/kustomization.yaml
++++ b/deploy/k8s/overlays/recette/kustomization.yaml
+@@ -1,12 +1,12 @@
+ apiVersion: kustomize.config.k8s.io/v1beta1
+ kind: Kustomization
+<span class="del">-# Overlay de recette : généré par le build #6 après vérification du digest.</span>
+<span class="add">+# Overlay de recette : généré par le build #8 après vérification du digest.</span>
+ resources:
+   - ../../base
+ commonAnnotations:
+<span class="del">-  code212/revision-applicative: &quot;5592a88495c6fe20874a1bdb250645e1fc0c7260&quot;</span>
+<span class="del">-  code212/build: &quot;6&quot;</span>
+<span class="add">+  code212/revision-applicative: &quot;b8818a20374bf2419902c190107d4ccdc9049322&quot;</span>
+<span class="add">+  code212/build: &quot;8&quot;</span>
+ images:
+   - name: code212-projets
+     newName: localhost:5000/code212-projets
+<span class="del">-    digest: sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70</span>
+<span class="add">+    digest: sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d</span></pre><h2>Révision 2 (commit e211e57) — digest du build #8</h2><pre>Révision Git de configuration : e211e572848acff3f2aa943a7bc9b02db212cba5
+Dernier commit de l&#x27;overlay   : e211e572848acff3f2aa943a7bc9b02db212cba5
+Image déclarée                : localhost:5000/code212-projets@sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d
+Image réellement lancée       : localhost:5000/code212-projets@sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d
+Santé /health                 : ok
+<span class="ok">Résultat de recette           : READY</span></pre></body></html>

@@ -1,0 +1,591 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:70e770ff-1eac-3920-a59e-53ec565fd927",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-15T15:07:38Z",
+    "lifecycles" : [
+      {
+        "phase" : "build"
+      }
+    ],
+    "tools" : {
+      "components" : [
+        {
+          "type" : "library",
+          "author" : "OWASP Foundation",
+          "group" : "org.cyclonedx",
+          "name" : "cyclonedx-maven-plugin",
+          "version" : "2.9.3",
+          "description" : "CycloneDX Maven plugin",
+          "hashes" : [
+            {
+              "alg" : "MD5",
+              "content" : "e7c87ab327b65b23c681fc9dc8bb620b"
+            },
+            {
+              "alg" : "SHA-1",
+              "content" : "fa3f0f04f4d5077b5e085d4d09aa2e68aeba5260"
+            },
+            {
+              "alg" : "SHA-256",
+              "content" : "c452d5eebe28bc86bef2e7c72d129f04f60877bef843eac8120f01fb655be293"
+            },
+            {
+              "alg" : "SHA-512",
+              "content" : "ec0344ed2ffe62d565aaf936a37140d04c7fffa8669a666be0366cd44eec3195232d79841cdec47030b79068216ac7e1a8c805255758e3d418dae32a4b9b9beb"
+            },
+            {
+              "alg" : "SHA-384",
+              "content" : "3df26b2a00d87fe090851975ebcc30217f98634e7c47d07128e148f325ebfe3bc0790b2f52ad4591734b7b0de738f003"
+            },
+            {
+              "alg" : "SHA3-384",
+              "content" : "470c1b4962379b5b6494c75bd1475da3519bbe2543999c95f26b4021164d3d05419b0c3f704443162fe5433a204250e9"
+            },
+            {
+              "alg" : "SHA3-256",
+              "content" : "900e9c4edb18940ed3c4a4ba6946957fa613ef0d4b0c380551638f229206373c"
+            },
+            {
+              "alg" : "SHA3-512",
+              "content" : "5e36433e18ae24f7460902da27818874df5d1d73df1a97e49e7369335f7cc61ca595466a2d37789fba7eaa7f7f251b29216c3d7a78910b2ec38e2ed68ea84876"
+            }
+          ]
+        }
+      ]
+    },
+    "component" : {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/ma.uca.code212/reservations@1.0.0?type=jar",
+      "group" : "ma.uca.code212",
+      "name" : "reservations",
+      "version" : "1.0.0",
+      "purl" : "pkg:maven/ma.uca.code212/reservations@1.0.0?type=jar"
+    },
+    "properties" : [
+      {
+        "name" : "maven.goal",
+        "value" : "makeBom"
+      },
+      {
+        "name" : "maven.scopes",
+        "value" : "compile,provided,runtime,system"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.flywaydb/flyway-core@11.20.3?type=jar",
+      "group" : "org.flywaydb",
+      "name" : "flyway-core",
+      "version" : "11.20.3",
+      "description" : "Flyway: Database Migrations Made Easy.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "84b280108ccf9bf7de6267b6edf6ed26"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "555e1d78bfa03cdba42d172c426fc224bfd85814"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "71dc5aba396aa4636f29f2124fe715fa799e6fd8126ce1bcdf162b4166efab4b"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "568d68f5cee4943b5d91f7fbdb2f010b07168c02e281a378669d1a90439264e8fe5a2f6f1e3cb2d5d01e81f0b68c3f6cb9a47ecff43b92cbcbfdbfdd985ffc0a"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "6a4860fa056df5f85800858f4da0dfca2867422a77c5c5a5c3b49e071708083ce282f20a1f3cafb3a794759aa05acca7"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "b70715a95242ac052ccdb8019744b7f7da9a5944d026685463f88aebb28d21889cf8ac7df2016445ff2ae60688a6cbec"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "daba43755370af7cf1e8eb6926c52e5292ecca17b2b24a7849cc3a8ba134bad0"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "b6992189f314fb925bb029ed758674024d0f9fa7b927a2930e1b47df359c5697241e3dc98482a6823f34c496c2c2fd65b357c98f2b81e8780fbacb42ac245d97"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.flywaydb/flyway-core@11.20.3?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://flywaydb.org/flyway-core"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/flyway/flyway/flyway-core"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.19.1?type=jar",
+      "publisher" : "FasterXML",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-databind",
+      "version" : "2.19.1",
+      "description" : "General data-binding functionality for Jackson: works on core streaming API",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "c0afda7ea90602055f7ddca32f2c48ad"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "e8cb8e76faea3e0791165f5d3614fc45933b2ee0"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "0bc539401d52c6b14e668947c851dcc49f78a4ada3d1fc8e8f71440613fc26ce"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "cc80d6288764f2f0a41b2a8c132acb80e0e57ba72564ad473b27e9f5c3d64ce989ade878c5348cac78110b19155172e94eeaed916262f9114f4f83b357295c83"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "4cceccc1a7928a7676371e01f4866439f21819de43b038021f4705690659bfea6a92d0e8e9952c4929b1b65693c5e13f"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "ffc5281a0af8daa29db3f136ef921e84ce3afccc4609c7728c1667bef764bb9852d8a0a62433c379dad91fda2b700278"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "fd706a462bf15a23b2da0900084c9e33101d7d2a9e2aa951382f84be1be92d20"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "5de6b81effffc19d5a4a78b61025af46d54cdec226c2aad5177c9f9dd44d5406dc5e49226f1d4f12616c63585d806d5e44671ebc21366a1c36ee3284902555df"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.19.1?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/FasterXML/jackson"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://central.sonatype.com/api/v1/publisher"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/FasterXML/jackson-databind/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-databind"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.19.1?type=jar",
+      "publisher" : "FasterXML",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-annotations",
+      "version" : "2.19.1",
+      "description" : "Core annotations used for value types, used by Jackson data binding package.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "c41dfd16e1724f746f994adb86c11047"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "37e4f0c5dba684e00137defdb04ad9df95920c44"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "5a3cd7211ab26b36213f43a2a94bc052a3385af780c5c135329741b2d79a9730"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "f37dd10819684d185bbcbcc82fe511bb8fee6e732ef15613f8614885bc267f207323d30b75f3cd4a5b5ac3ac6a679d2231ba6f64acd23353128094e78818a58c"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "556b4fe3e234cfb6b6e60f39664aecf951e3ce8d1888dd22ae1da455b77d3191340bf3b83ffbd954d78b001f045864b3"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "1f37e086c3849d0fe24492d7ec7b09cafe0e2aa59c856de65d0d0d389a57446d80f8773a1ea3e9ed8d4721c738f8ea67"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "aec9745abfe23958171df1684890fe71eda7580146aebe4d51ad361dd8516b94"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "1025f4aaea2ea2aa64f663a0d2831060b936baad89f3601012067e943635632da810baaec517c99c662b1a94611d875f7e743459b3ca2cf06ced7d2e8b5efb2b"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.19.1?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/FasterXML/jackson"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://central.sonatype.com/api/v1/publisher"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/FasterXML/jackson-annotations/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-annotations"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.19.1?type=jar",
+      "publisher" : "FasterXML",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-core",
+      "version" : "2.19.1",
+      "description" : "Core Jackson processing abstractions (aka Streaming API), implementation for JSON",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "52aec5a03ab9fd81dcc8fee45952da17"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6e5a8cb8a6cada322497cefb7726657d98aaee15"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "c46369e1a21810100adbc92503b62f15a9ef1640427932f4fe1588ef7ce7e480"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "7f924882f803bd34f5d2cbd98ccee3a48f9a279e35840b7c7f0ce47dd5f56ab5c096ac1422f440919de5f36576a3eeb1f8270194815b18fe5d3b217f914625f5"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "050b72a476d875876420002e3b02897a98caaae16aea167db1fc62b0b8fe5558e45c7b83d3689bdb025ff00a51cf339b"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "602ba08e8d966f61f68119c5dd50de604924d389351df3747b9935ad5f776db78334f64fc5b8c5071c9d9801f4ae9b22"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "e050ee76abc2496622d34b4f0711b36393a08069a4fd0aba8e20ddc640875614"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "d5bf6bd7b02e9f41cb72163bc5d3020bbb0394768a0dd7aff57a83321fa340d370d0ec0f472599aa6052e89de843222b60f26822c7c259132f92ebdd21e6226f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.19.1?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/FasterXML/jackson-core"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://central.sonatype.com/api/v1/publisher"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/FasterXML/jackson-core/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-core"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.flywaydb/flyway-database-postgresql@11.20.3?type=jar",
+      "group" : "org.flywaydb",
+      "name" : "flyway-database-postgresql",
+      "version" : "11.20.3",
+      "description" : "Flyway: Database Migrations Made Easy.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "1c66a419515a20d1657255f4a12d98a7"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "fe8db2aef7d8dd34cc6f738910b70f2fb90c86ad"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "c03f1b2a00fd57ff65df3656f0f18fbe511a82389c6c0b98a3f0a09f9a8cb22f"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "28561aff1723d63a50bb7392eb7a3f0d7aca682d3e06576470377c6d2f5d60f6e304d1a643e9876d245eddbfb37faab3212e2521c7cbb334c0e79cc83e8be841"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d1055cbe352df2246f366d3b98432f9861a0b1341e47cfb93c5452157af2eb299083dbdf9c4e049a71636484b3c80b3e"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "11925fc5090c7ebb10ea7309ae6c0f4050faf6ba2c5b081803a4bd769f7b40ac326090a0290c1acb7329201d3ae264f1"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "0d946b48d7b27e0ff45c36739a8e0d740b1a2b1c1091394f23366b2e585ab097"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "5f3ea16144ae57d267dbaa504d8778e60c83667c2a3a6128ef7e5c210bff8c0aa165580817fd56692673bec305512570c7f1d5610b3ded2931362894fa72ad0f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.flywaydb/flyway-database-postgresql@11.20.3?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://flywaydb.org/flyway-database-postgresql"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/flyway/flyway/flyway-database-postgresql"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.postgresql/postgresql@42.7.15?type=jar",
+      "publisher" : "PostgreSQL Global Development Group",
+      "group" : "org.postgresql",
+      "name" : "postgresql",
+      "version" : "42.7.15",
+      "description" : "PostgreSQL JDBC Driver Postgresql",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "40301247bcff3e4f0ed3e6002bfbb0aa"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "b914f940d45e3a661e9faab38b0091f432b65c27"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "c8de745e92c29cb14fadfa60cf783ecb64d7a36cb2c3eb4adaa8a69edf2ad35a49bf4ec94d522d55a5fa20dc07a92f58a77dc33c453e8c722631245cbfa6d429"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "125e9e5ff7b48d550be939b51acc88d26d6bc24d36961df7ec2822a6c698277425c703227986b2c4648eea2291523c6f"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "c925428af654bcf80a266c0a00cb10a062b318c1b204684f3ea0a84f17e0b8744509d19067c0f18a0310f8fa78274949"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "f20403813b0559efed41636dbaf91c2f356f01bbac474cc42b3377d53ba19e07"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "d6925ee078200e758298137c9a73695f90bdd9cc8a1c4cfb02e58d4a2d2ef3abffe79940ecd6e99646bf7fc0ab4d2df16be77895ade6fbc61d76e72df7eb72a7"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "BSD-2-Clause",
+            "url" : "https://opensource.org/licenses/BSD-2-Clause"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.postgresql/postgresql@42.7.15?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://jdbc.postgresql.org"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/pgjdbc/pgjdbc/issues"
+        },
+        {
+          "type" : "mailing-list",
+          "url" : "https://www.postgresql.org/list/pgsql-jdbc/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/pgjdbc/pgjdbc"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.checkerframework/checker-qual@3.55.1?type=jar",
+      "group" : "org.checkerframework",
+      "name" : "checker-qual",
+      "version" : "3.55.1",
+      "description" : "checker-qual contains annotations (type qualifiers) that a programmerwrites to specify Java code for type-checking by the Checker Framework.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "05361199dc29af8334d1405f28b83109"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "3d40699936a66b2d4c1f759f2f1a0446c8cf64fc"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "564b78a1a0e76c756b74c60f9441a43cc5232b5d887bf7a701fdf8ff9e646f2900a10a56254534fa69499dff864338037edfb6d05f59ba52351e1013a522f316"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "cd20464a20b4f93e85f5e1917f747696b28803d171fa8d34762b3eac6b4541a0472772c21585fa5f43c1ae188a6dab48"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "1c7d8fe4a8922ef5a739ff7cf52c1a93f3aec79c7024a0e6f827ec865e6c63ee2818ce1d9412d9768bb2f45eb441bc0b"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "9eae4832715938932bbaf8846e4f8d24daf664bc2f368f65a6847644faab7329"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "5be2781a61e995e9cf1b284a9439f32391fc280b41d5b5c34c75539e055be9fd519564caef2f4a96672ad4946fd83ee391126c45d74f30c1ef606e5338dd842e"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "MIT"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.checkerframework/checker-qual@3.55.1?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://checkerframework.org/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/typetools/checker-framework.git"
+        }
+      ]
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "pkg:maven/ma.uca.code212/reservations@1.0.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.flywaydb/flyway-core@11.20.3?type=jar",
+        "pkg:maven/org.flywaydb/flyway-database-postgresql@11.20.3?type=jar",
+        "pkg:maven/org.postgresql/postgresql@42.7.15?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.flywaydb/flyway-core@11.20.3?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.19.1?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.19.1?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.19.1?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.19.1?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.19.1?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.19.1?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.flywaydb/flyway-database-postgresql@11.20.3?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.flywaydb/flyway-core@11.20.3?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.postgresql/postgresql@42.7.15?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.checkerframework/checker-qual@3.55.1?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.checkerframework/checker-qual@3.55.1?type=jar",
+      "dependsOn" : [ ]
+    }
+  ]
+}
