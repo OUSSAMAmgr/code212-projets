@@ -46,6 +46,7 @@ public final class Application {
                 .collect(Collectors.joining("\n", "", "\n"));
             repondre(exchange, "/reservations", liste);
         });
+        serveur.setExecutor(java.util.concurrent.Executors.newFixedThreadPool(8));
         serveur.start();
         System.out.println("Code 212 : http://" + hote + ":" + serveur.getAddress().getPort());
     }
@@ -53,6 +54,7 @@ public final class Application {
     private static void repondre(HttpExchange exchange, String route, String contenu)
         throws IOException {
         try (exchange) {
+            ralentirSiDemande(route);
             int statut = 200;
             if (!route.equals(exchange.getRequestURI().getPath())) {
                 statut = 404;
@@ -66,6 +68,31 @@ public final class Application {
             exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=UTF-8");
             exchange.sendResponseHeaders(statut, donnees.length);
             exchange.getResponseBody().write(donnees);
+        }
+    }
+
+    /**
+     * Chantier 05 : variante de démonstration « dégradée ». DELAI_MS ralentit les routes métier,
+     * /health reste rapide pour que la sonde de santé ne masque pas la dégradation.
+     */
+    private static void ralentirSiDemande(String route) {
+        long delai = DELAI_MS;
+        if (delai > 0 && !"/health".equals(route)) {
+            try {
+                Thread.sleep(delai);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    private static final long DELAI_MS = lireDelai();
+
+    private static long lireDelai() {
+        try {
+            return Long.parseLong(System.getenv().getOrDefault("DELAI_MS", "0"));
+        } catch (NumberFormatException e) {
+            return 0;
         }
     }
 }

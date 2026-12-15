@@ -58,10 +58,45 @@ pipeline {
             }
         }
 
+        stage('Image, SBOM et provenance (chantier 03)') {
+            steps {
+                script {
+                    env.IMAGE_REPO = 'localhost:5000/code212-projets'
+                    sh "docker build --build-arg GIT_SHA=${env.GIT_SHA} --build-arg BUILD_NUMBER=${env.BUILD_NUMBER} -t ${env.IMAGE_REPO}:${env.GIT_SHA} ."
+                    sh "docker push ${env.IMAGE_REPO}:${env.GIT_SHA}"
+                    env.IMAGE_DIGEST = sh(returnStdout: true,
+                        script: "docker inspect --format '{{index .RepoDigests 0}}' ${env.IMAGE_REPO}:${env.GIT_SHA} | cut -d@ -f2").trim()
+                }
+                echo "Image publiée : ${env.IMAGE_REPO}@${env.IMAGE_DIGEST} (commit ${env.GIT_SHA})"
+                sh """python3 scripts/provenance.py --sha ${env.GIT_SHA} --job ${env.JOB_NAME} --build ${env.BUILD_NUMBER} \
+                      --image ${env.IMAGE_REPO} --digest ${env.IMAGE_DIGEST} \
+                      --jar target/reservations-1.0.0.jar --sbom target/bom.json --out target/provenance.json"""
+                archiveArtifacts artifacts: 'target/provenance.json, target/bom.json, target/reservations-1.0.0.jar',
+                                 fingerprint: true
+            }
+        }
+
+        stage('Vérification du digest avant promotion') {
+            steps {
+                sh '''#!/bin/bash
+                    set -eo pipefail
+                    CANDIDATE=$(grep -v '^#' promotion/image-candidate.txt | grep -v '^[[:space:]]*$' | head -1 || true)
+                    if [ -z "$CANDIDATE" ]; then CANDIDATE="code212-projets:${GIT_SHA}"; fi
+                    python3 scripts/verifier_digest.py --provenance target/provenance.json \
+                        --candidate "$CANDIDATE" --registry http://registry:5000 --sha "${GIT_SHA}" \
+                        | tee target/verification-digest.log
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts allowEmptyArchive: true, artifacts: 'target/verification-digest.log'
+                }
+            }
+        }
+
         stage('Promotion') {
             steps {
-                archiveArtifacts artifacts: 'target/reservations-1.0.0.jar', fingerprint: true
-                echo "PROMOTION AUTORISÉE pour ${env.GIT_SHA} : tests, persistance et contrat validés."
+                echo "PROMOTION AUTORISÉE pour ${env.GIT_SHA} : tests, persistance, contrat et digest ${env.IMAGE_DIGEST} validés."
             }
         }
     }
