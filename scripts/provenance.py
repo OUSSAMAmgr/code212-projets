@@ -43,7 +43,7 @@ def main():
         "artefacts": {
             "jar": {"chemin": a.jar, "sha256": sha256_fichier(a.jar)},
             "sbom": {"chemin": a.sbom, "format": "CycloneDX JSON",
-                     "perimetre": "JAR et dépendances Maven runtime (hors image de base)",
+                     "perimetre": "JAR et dependances Maven runtime (hors image de base)",
                      "sha256": sha256_fichier(a.sbom)},
         },
         "genere_le": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),

@@ -94,6 +94,14 @@ pipeline {
             }
         }
 
+        stage('Proposition GitOps de recette (chantier 04)') {
+            steps {
+                sh """python3 scripts/proposer_gitops.py --sha ${env.GIT_SHA} --build ${env.BUILD_NUMBER} \
+                      --digest ${env.IMAGE_DIGEST} --out target/kustomization-recette.yaml"""
+                archiveArtifacts artifacts: 'target/kustomization-recette.yaml', fingerprint: true
+            }
+        }
+
         stage('Promotion') {
             steps {
                 echo "PROMOTION AUTORISÉE pour ${env.GIT_SHA} : tests, persistance, contrat et digest ${env.IMAGE_DIGEST} validés."

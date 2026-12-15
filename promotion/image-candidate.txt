@@ -1,3 +1,2 @@
 # Image soumise pour promotion (chantier 03). Vide = l image construite par ce build.
-# Demo du refus : une autre image du registre est soumise.
-code212-projets:intrus
+# Demo du refus : on y inscrit une autre image du registre (ex. code212-projets:intrus).
