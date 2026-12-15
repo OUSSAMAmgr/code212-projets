@@ -1,0 +1,9 @@
+run avant 1/3 : commit 0fad4af, build attendu #11
+build 11 termine : <result>SUCCESS</result>
+<result>SUCCESS</result>
+run avant 2/3 : commit cc8c141, build attendu #12
+build 12 termine : <result>SUCCESS</result>
+<result>SUCCESS</result>
+run avant 3/3 : commit f4deb85, build attendu #13
+build 13 termine : <result>SUCCESS</result>
+<result>SUCCESS</result>

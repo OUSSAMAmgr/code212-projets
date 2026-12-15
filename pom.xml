@@ -12,6 +12,7 @@
     <postgresql.version>42.7.15</postgresql.version>
     <testcontainers.version>2.0.5</testcontainers.version>
     <pact.version>4.7.7</pact.version>
+    <it.rapports>${project.build.directory}/failsafe-reports</it.rapports>
   </properties>
 
   <dependencyManagement>
@@ -99,6 +100,11 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
         <version>3.5.2</version>
+        <configuration>
+          <!-- Chantier 06 : un dossier de rapports par branche parallèle du pipeline -->
+          <reportsDirectory>${it.rapports}</reportsDirectory>
+          <summaryFile>${it.rapports}/failsafe-summary.xml</summaryFile>
+        </configuration>
         <executions>
           <execution>
             <goals>

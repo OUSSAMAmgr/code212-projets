@@ -36,24 +36,32 @@ pipeline {
             }
         }
 
-        stage('Persistance PostgreSQL (chantier 01)') {
-            steps {
-                sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=DepotJdbcIT'
+        // Chantier 06 (amélioration mesurée) : les deux contrôles d'intégration sont indépendants,
+        // ils tournent en parallèle, chacun avec son dossier de rapports.
+        stage('Contrôles d’intégration (chantiers 01 et 02)') {
+            environment {
+                MAVEN_OPTS = '-Xmx256m'
             }
-            post {
-                always {
-                    junit allowEmptyResults: true, testResults: 'target/failsafe-reports/TEST-*DepotJdbcIT.xml'
+            parallel {
+                stage('Persistance PostgreSQL (chantier 01)') {
+                    steps {
+                        sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=DepotJdbcIT -Dit.rapports=target/failsafe-pg'
+                    }
+                    post {
+                        always {
+                            junit allowEmptyResults: true, testResults: 'target/failsafe-pg/TEST-*.xml'
+                        }
+                    }
                 }
-            }
-        }
-
-        stage('Vérification Pact fournisseur (chantier 02)') {
-            steps {
-                sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=FournisseurResultatBuildPactIT'
-            }
-            post {
-                always {
-                    junit allowEmptyResults: true, testResults: 'target/failsafe-reports/TEST-*PactIT.xml'
+                stage('Vérification Pact fournisseur (chantier 02)') {
+                    steps {
+                        sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=FournisseurResultatBuildPactIT -Dit.rapports=target/failsafe-pact'
+                    }
+                    post {
+                        always {
+                            junit allowEmptyResults: true, testResults: 'target/failsafe-pact/TEST-*.xml'
+                        }
+                    }
                 }
             }
         }
