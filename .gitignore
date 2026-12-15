@@ -1,3 +1,4 @@
 target/
 .idea/
 *.iml
+docs/preuves/P0-infra-build.log
