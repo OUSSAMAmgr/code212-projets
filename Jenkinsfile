@@ -24,22 +24,51 @@ pipeline {
             }
         }
 
-        stage('Vérification Maven') {
+        stage('Tests unitaires et contrat consommateur') {
             steps {
-                sh 'mvn -B clean verify'
+                sh 'mvn -B clean package'
             }
             post {
                 always {
-                    junit allowEmptyResults: true,
-                          testResults: 'target/surefire-reports/TEST-*.xml, target/failsafe-reports/TEST-*.xml'
+                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/TEST-*.xml'
+                    archiveArtifacts allowEmptyArchive: true, artifacts: 'target/pacts/*.json'
                 }
             }
         }
 
-        stage('Archivage') {
+        stage('Persistance PostgreSQL (chantier 01)') {
+            steps {
+                sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=DepotJdbcIT'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'target/failsafe-reports/TEST-*DepotJdbcIT.xml'
+                }
+            }
+        }
+
+        stage('Vérification Pact fournisseur (chantier 02)') {
+            steps {
+                sh 'mvn -B failsafe:integration-test failsafe:verify -Dit.test=FournisseurResultatBuildPactIT'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'target/failsafe-reports/TEST-*PactIT.xml'
+                }
+            }
+        }
+
+        stage('Promotion') {
             steps {
                 archiveArtifacts artifacts: 'target/reservations-1.0.0.jar', fingerprint: true
+                echo "PROMOTION AUTORISÉE pour ${env.GIT_SHA} : tests, persistance et contrat validés."
             }
+        }
+    }
+
+    post {
+        failure {
+            echo "PROMOTION BLOQUÉE pour ${env.GIT_SHA} : un contrôle a échoué (voir le stage en rouge)."
         }
     }
 }
