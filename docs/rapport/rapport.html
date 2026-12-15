@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Code 212 Projets — Rapport</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1B2433; font-size: 10.5pt; line-height: 1.45; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: #0E1726; }
+  h2 { font-size: 15pt; color: #0E1726; border-bottom: 3px solid #2BB3A3; padding-bottom: 4px; margin-top: 0; }
+  h3 { font-size: 11.5pt; color: #0F7C70; margin: 14px 0 6px; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; color: #0F7C70; font-weight: 600; font-size: 9pt; }
+  .sub { color: #4A5568; font-size: 11pt; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; }
+  th { background: #0E1726; color: #F5F6F2; text-align: left; padding: 5px 7px; }
+  td { border-bottom: 1px solid #DDE2E8; padding: 5px 7px; vertical-align: top; }
+  .mode { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 8.5pt; font-weight: 600; }
+  .exe { background: #E1F1EE; color: #0B5F56; }
+  .sim { background: #FBEADB; color: #8A3B07; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .grid4 div { background: #F5F6F2; border-radius: 6px; padding: 6px 9px; }
+  .grid4 b { display: block; color: #0F7C70; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; }
+  figure { margin: 8px 0 12px; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #DDE2E8; border-radius: 4px; }
+  figcaption { font-size: 8.8pt; color: #4A5568; margin-top: 3px; }
+  figcaption b { color: #1B2433; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #EEF1F4; padding: 0 3px; border-radius: 3px; }
+  .flow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .st { border: 2px solid #0F7C70; border-radius: 6px; padding: 3px 8px; font-family: Consolas, monospace; font-weight: 700; font-size: 9pt; }
+  .st.ko { border-color: #B4530C; color: #8A3B07; }
+  .st.lab { border-color: #5B4BC4; color: #3F3196; }
+  .note { background: #FFF6E6; border-left: 4px solid #E0A13A; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 : WORKFLOW ET PRÉREQUIS ===================== -->
+<section class="page">
+  <p class="eyebrow">Projet de classe 02 · Ingénierie logicielle · ENSA Marrakech</p>
+  <h1>Code 212 Projets — du dépôt Git au Product Label</h1>
+  <p class="sub">Rapport de réalisation · dépôt <code>https://github.com/OUSSAMAmgr/code212-projets</code> · job Jenkins <code>code212-projets</code></p>
+
+  <h2>Workflow réalisé</h2>
+  <p>Chaque version soumise porte un projet et un SHA de commit. Le pipeline Jenkins construit cette révision,
+  publie le résultat des tests, construit et publie une image liée au commit, atteste son digest, puis
+  propose la mise à jour GitOps de la recette. La recette vérifie le digest et la santé du service avant
+  l’état <code>READY</code> ; le Product Label n’est attribué qu’à une version <code>READY</code>.</p>
+  <div class="flow">
+    <span class="st">VERIFYING</span>→<span class="st">VERIFIED</span>→<span class="st">DEPLOYING</span>→<span class="st">READY</span>→<span class="st lab">Product Label</span>
+    &nbsp;&nbsp;échecs : <span class="st ko">TO_FIX</span> (V1, build rouge) <span class="st ko">DEPLOY_FAILED</span> (V3, recette en échec)
+  </div>
+  <p>Stages du <code>Jenkinsfile</code> : Checkout (SHA relevé) → Tests unitaires et contrat consommateur →
+  Persistance PostgreSQL (01) et Vérification Pact fournisseur (02) → Image, SBOM et provenance (03) →
+  Vérification du digest avant promotion (03) → Proposition GitOps de recette (04) → Promotion.
+  Un échec à n’importe quel stage affiche « PROMOTION BLOQUÉE » et la promotion n’est pas exécutée.</p>
+
+  <h2>Prérequis réellement utilisés</h2>
+  <table>
+    <tr><th>Élément</th><th>Version / configuration</th></tr>
+    <tr><td>Poste</td><td>Windows 10 Pro, 8 Go de RAM ; Docker Desktop 29.8 (4 CPU, ~4,8 Go alloués)</td></tr>
+    <tr><td>Jenkins</td><td>LTS 2.541.3, image <code>jenkins/jenkins:lts-jdk17</code> + Maven 3.9.9, CLI Docker, Python 3 (<code>jenkins/Dockerfile.jenkins</code>), port 127.0.0.1:8090, scrutation SCM toutes les 2 min (pas de webhook possible vers une machine locale)</td></tr>
+    <tr><td>Registre OCI de TP</td><td><code>registry:2</code> sur 127.0.0.1:5000 (réseau Compose partagé avec Jenkins)</td></tr>
+    <tr><td>Build</td><td>Java 17 (cible <code>maven.compiler.release</code>), JUnit 5.11, Surefire/Failsafe 3.5.2</td></tr>
+    <tr><td>Persistance</td><td>Flyway 11.20.3, PostgreSQL 17 (Testcontainers 2.0.5, image <code>postgres:17-alpine</code>)</td></tr>
+    <tr><td>Contrat</td><td>Pact JVM 4.7.7 (consommateur et fournisseur JUnit 5, contrat en fichier <code>target/pacts</code>)</td></tr>
+    <tr><td>Livraison</td><td>Docker (image <code>eclipse-temurin:17-jre</code>), CycloneDX Maven 2.9.3, <code>kubectl kustomize</code> 5.8 (hors ligne)</td></tr>
+    <tr><td>Mesures</td><td>Python 3.13 (scripts sans dépendance), API JSON Jenkins en lecture anonyme locale</td></tr>
+  </table>
+
+  <div class="note"><b>Écart avec l’énoncé.</b> Le dossier fourni contenait le kit des TP Jenkins (service de réservation, 8 tests),
+  pas le ZIP décrit (modèle des soumissions, 5 tests, démo V1/V2, Dockerfile, CSV). Ces éléments ont été créés :
+  <code>ma.uca.code212.soumissions</code>, <code>Dockerfile</code>, <code>data/evenements_exemple.csv</code>.</div>
+
+  <h2>Exécuté ou simulé</h2>
+  <table>
+    <tr><th>Chantier</th><th>Mode</th><th>Précision</th></tr>
+    <tr><td>01 PostgreSQL</td><td><span class="mode exe">exécuté</span></td><td>Builds Jenkins #2 (rouge) et #3 (vert)</td></tr>
+    <tr><td>02 Contrat Pact</td><td><span class="mode exe">exécuté</span></td><td>Builds #4 (rouge) et #5 (vert)</td></tr>
+    <tr><td>03 Provenance</td><td><span class="mode exe">exécuté</span></td><td>Builds #6, #7 (refus), #8. Attestation : <b>variante</b> manifeste de provenance archivé par le job (le registre <code>registry:2</code> ne stocke pas d’attestation signée)</td></tr>
+    <tr><td>04 GitOps</td><td><span class="mode sim">simulé</span></td><td>Sans cluster : rendu <code>kubectl kustomize</code> + <code>docker run</code> par digest à la place d’Argo CD</td></tr>
+    <tr><td>05 Version dégradée</td><td><span class="mode sim">simulé</span></td><td>Deux conteneurs locaux sous la même charge, à la place d’Argo Rollouts</td></tr>
+    <tr><td>06 Délai et fréquence</td><td><span class="mode exe">exécuté</span></td><td>Événements réels Jenkins, Git et recette ; runs avant/après sur Jenkins local</td></tr>
+  </table>
+</section>
+
+<!-- ===================== ÉTAPE 00 ===================== -->
+<section class="page">
+  <p class="eyebrow">Workflow Java</p>
+  <h2>Socle : modèle des soumissions et cohérence des états</h2>
+  <div class="grid4">
+    <div><b>Modification</b><code>Statut</code> (6 états et transitions autorisées), <code>Soumission</code> (projet, version, SHA, statut, build, digest, label), <code>ServiceSoumissions</code>, <code>DemoParcours</code>, route <code>GET /soumissions</code>.</div>
+    <div><b>Résultat attendu</b>V1 → TO_FIX ; V2 → READY avec label et digest approuvé ; V3 → DEPLOY_FAILED ; refus d’un autre SHA, d’une transition invalide, d’un label hors READY.</div>
+    <div><b>Preuve observée</b>15 tests unitaires verts (<code>ServiceSoumissionsTest</code>, <code>StatutTest</code>) ; <code>/soumissions</code> renvoie les trois états attendus (<code>docs/preuves/C00-soumissions.log</code>).</div>
+    <div><b>Interprétation</b>Les règles du parcours sont dans le domaine, pas seulement dans le pipeline : la même logique est rejouée en mémoire, puis sur PostgreSQL (chantier 01).</div>
+  </div>
+  <figure><img src="../captures/C00-b1-build-reference-vert.png" alt="Build 1 vert">
+    <figcaption><b>Étape 00 · build #1 · SHA 1ba7ef0</b> — premier build du job, déclenché par scrutation de GitHub. Prouve que le pipeline construit la révision soumise et publie ses tests.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 01 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 01 · Intégration</p>
+  <h2>Persister et tester avec PostgreSQL</h2>
+  <div class="grid4">
+    <div><b>Modification</b>Migration <code>V1__soumissions.sql</code> (SHA, statut, build, digest, label ; <code>UNIQUE(projet, revision)</code>), <code>DepotJdbc</code>, tests <code>DepotJdbcIT</code> sur PostgreSQL éphémère (Testcontainers + Failsafe), rapports publiés par <code>junit</code>.</div>
+    <div><b>Résultat attendu</b>V1 et V2 stockées séparément ; rejet d’un build d’un autre SHA ; répétition idempotente ; une migration défectueuse bloque la CI avant livraison.</div>
+    <div><b>Preuve observée</b>Build #2 : <code>V2__index_statut.sql</code> référence la colonne <code>etat</code> → Flyway échoue (SQL State 42703), stage rouge, promotion bloquée. Build #3 : migration rétablie, même suite verte (5/5).</div>
+    <div><b>Interprétation</b>La persistance est réellement testée sur le moteur cible ; l’erreur de schéma est détectée par la CI et localisée au fichier et à la ligne, avant toute image.</div>
+  </div>
+  <figure><img src="../captures/C01-b2-migration-rouge-detail.png" alt="Migration rouge">
+    <figcaption><b>Chantier 01 · build #2 · SHA dd9674c</b> — migration V2 défectueuse : la capture identifie le script en cause et l’erreur PostgreSQL.</figcaption></figure>
+  <figure><img src="../captures/C01-b3-depotjdbcit-vert.png" alt="Tests verts">
+    <figcaption><b>Chantier 01 · build #3 · SHA d50c691</b> — migration rétablie : les 5 tests de persistance passent.</figcaption></figure>
+</section>
+
+<section class="page">
+  <figure><img src="../captures/C01-b2-stageview-rouge.png" alt="Stage view">
+    <figcaption><b>Chantier 01 · build #2 · SHA dd9674c</b> — vue des étapes : seul le stage « Persistance PostgreSQL » échoue réellement ; Jenkins marque ensuite les stages suivants et la promotion comme non passés. La CI bloque avant livraison.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 02 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 02 · Intégration</p>
+  <h2>Vérifier le contrat du résultat de build</h2>
+  <div class="grid4">
+    <div><b>Modification</b>Consommateur <code>ClientResultatBuild</code> (GET <code>/builds/{sha}</code>) et petit fournisseur HTTP <code>FournisseurResultatBuild</code> (production simulée) ; contrat généré par <code>ClientResultatBuildPactTest</code>, vérifié par <code>FournisseurResultatBuildPactIT</code> dans un stage dédié avant la promotion.</div>
+    <div><b>Résultat attendu</b>Si le fournisseur retire <code>commit</code>, la vérification échoue et la promotion est bloquée ; le champ rétabli, tout repasse au vert. Un test métier refuse un SHA différent.</div>
+    <div><b>Preuve observée</b>Build #4 : « Actual map is missing the following keys: commit », « PROMOTION BLOQUÉE ». Build #5 : contrat vert et <code>ResultatBuildMetierTest</code> (3 tests) vert.</div>
+    <div><b>Interprétation</b>Le contrat protège la forme de la réponse ; le test métier protège la règle (lien commit ↔ soumission). Les deux sont nécessaires : un contrat respecté peut transporter un mauvais SHA.</div>
+  </div>
+  <figure><img src="../captures/C02-b4-pact-rouge-commit-manquant.png" alt="Pact rouge">
+    <figcaption><b>Chantier 02 · build #4 · SHA ba5dab1</b> — vérification fournisseur rouge, champ manquant identifié : <code>commit</code>.</figcaption></figure>
+  <figure><img src="../captures/C02-b4-console-promotion-bloquee.png" alt="Promotion bloquée">
+    <figcaption><b>Chantier 02 · build #4 · SHA ba5dab1</b> — fin de console : la promotion est bloquée, build FAILURE.</figcaption></figure>
+</section>
+
+<section class="page">
+  <figure><img src="../captures/C02-b5-pact-vert.png" alt="Pact vert">
+    <figcaption><b>Chantier 02 · build #5 · SHA e50667b</b> — champ rétabli : contrat consommateur et fournisseur verts, test métier refusant un autre SHA vert.</figcaption></figure>
+  <figure><img src="../captures/C01-C02-b1-b5-stageview.png" alt="Builds 1 à 5">
+    <figcaption><b>Chantiers 01-02 · builds #1 à #5</b> — alternance vert / rouge / vert / rouge / vert ; chaque échec est isolé à son stage.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 03 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 03 · Livraison</p>
+  <h2>Contrôler la provenance de l’image</h2>
+  <div class="grid4">
+    <div><b>Modification</b><code>Dockerfile</code> (JAR validé, labels OCI <code>revision</code> et <code>build</code>, HEALTHCHECK /health) ; image <code>localhost:5000/code212-projets:&lt;sha&gt;</code> publiée puis digest relevé ; SBOM CycloneDX ; <code>provenance.json</code> (SHA, build, digest, sha256 du JAR et du SBOM) archivé avec empreinte ; contrôle <code>verifier_digest.py</code> avant promotion.</div>
+    <div><b>Résultat attendu</b>L’image promue est celle du build validé ; une image différente soumise via <code>promotion/image-candidate.txt</code> est refusée.</div>
+    <div><b>Preuve observée</b>Build #6 : digest <code>sha256:31a56d6f…</code>, « PROMOTION ACCEPTÉE ». Build #7 : candidate <code>code212-projets:intrus</code>, digest <code>46faa9a1…</code> ≠ attesté → « REFUS DE PROMOTION ». Build #8 : rétabli, digest <code>8d7798bc…</code> accepté.</div>
+    <div><b>Interprétation</b>Le contrôle porte sur le digest (contenu), pas sur le tag (nom). Périmètre du SBOM : le JAR <code>reservations 1.0.0</code> et ses 7 dépendances Maven runtime ; l’image de base JRE n’est pas couverte. Variante d’attestation : manifeste produit et conservé par le job de confiance, non signé.</div>
+  </div>
+  <figure><img src="../captures/C03-b6-image-publiee-console.png" alt="Image publiée">
+    <figcaption><b>Chantier 03 · build #6 · SHA 5592a88</b> — image publiée et digest relevé ; manifeste de provenance liant SHA, build et digest.</figcaption></figure>
+  <figure><img src="../captures/C03-b6-verification-acceptee.png" alt="Vérification acceptée">
+    <figcaption><b>Chantier 03 · build #6 · SHA 5592a88</b> — digest observé = digest attesté : promotion acceptée.</figcaption></figure>
+</section>
+
+<section class="page">
+  <figure><img src="../captures/C03-b7-refus-image-differente.png" alt="Refus">
+    <figcaption><b>Chantier 03 · build #7 · SHA cdc1685</b> — image différente soumise : digest observé ≠ attesté, « REFUS DE PROMOTION », promotion non exécutée.</figcaption></figure>
+  <figure><img src="../captures/C03-b6-sbom-cyclonedx.png" alt="SBOM">
+    <figcaption><b>Chantier 03 · build #6 · SHA 5592a88</b> — SBOM CycloneDX 1.6 (<code>target/bom.json</code>) : composant principal et dépendances runtime.</figcaption></figure>
+  <figure><img src="../captures/C03-b6-build-digest-artefacts.png" alt="Artefacts">
+    <figcaption><b>Chantier 03 · build #6 · SHA 5592a88</b> — artefacts archivés avec empreinte : JAR, SBOM, provenance.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 04 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 04 · Livraison · <span class="mode sim">simulé sans cluster</span></p>
+  <h2>Déployer et restaurer avec GitOps</h2>
+  <div class="grid4">
+    <div><b>Modification</b><code>deploy/k8s/base</code> (Deployment avec readiness/liveness sur <code>/health</code>, Service) et overlay <code>recette</code> déclarant l’image par digest. Jenkins génère <code>kustomization-recette.yaml</code> seulement après la vérification du digest (stage dédié) ; il est intégré dans Git ensuite. <code>gitops_sync.py</code> joue le rôle d’Argo CD.</div>
+    <div><b>Résultat attendu</b>Pour chaque révision Git de configuration, l’image lancée est celle déclarée et le service est sain ; un retour dans Git au digest précédent restaure l’ancienne image.</div>
+    <div><b>Preuve observée</b>Rév. 1 (<code>74dda06</code>) : digest du build #6, READY. Rév. 2 (<code>e211e57</code>) : proposition du build #8, READY. <code>git revert</code> (<code>72e9580</code>) : digest du build #6 relancé, <code>/health</code> ok, READY.</div>
+    <div><b>Interprétation</b>Git reste la source de vérité de la recette ; le retour arrière est un commit, donc traçable et reproductible. Limite : pas de réconciliation continue ni de Deployment Kubernetes réel ; diff des manifestes et recette locale fournis comme preuve, comme le prévoit l’énoncé.</div>
+  </div>
+  <figure><img src="../captures/C04-rev1-rev2-revisions.png" alt="Révisions">
+    <figcaption><b>Chantier 04 · config 74dda06 → e211e57 · builds #6 et #8</b> — deux révisions, diff des manifestes, image déclarée = image lancée.</figcaption></figure>
+</section>
+
+<section class="page">
+  <figure><img src="../captures/C04-revert-image-precedente.png" alt="Retour arrière">
+    <figcaption><b>Chantier 04 · config 72e9580 · build #6</b> — retour arrière par <code>git revert</code> : le digest précédent est relancé et le service est sain.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 05 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 05 · Exploitation · <span class="mode sim">simulé sans cluster</span></p>
+  <h2>Bloquer une version dégradée</h2>
+  <div class="grid4">
+    <div><b>Modification</b>Variable <code>DELAI_MS</code> dans l’image (ralentit les routes métier, pas <code>/health</code>) ; <code>scripts/charge.py</code> applique la même charge à la stable et à la candidate puis décide.</div>
+    <div><b>Règle fixée avant mesure</b>Métrique : latence p95 de <code>GET /soumissions</code> ; seuil 200 ms ; 60 s d’observation par version ; au moins 300 requêtes ; erreurs &lt; 1 % ; charge : 4 clients, 50 ms de pause.</div>
+    <div><b>Preuve observée</b>Stable (build #6) p95 ≈ 31 ms. Candidate saine (build #8) : p95 35,2 ms, 3 648 requêtes → promue. Candidate dégradée (même image, <code>DELAI_MS=300</code>) : p95 334,9 ms, 656 requêtes → interrompue (<code>docker stop</code>), la stable reste accessible.</div>
+    <div><b>Interprétation</b>La décision est traçable (règle, mesures et décision en JSON dans <code>docs/preuves/</code>). Un premier essai sans pause a été écarté : 21 868 connexions en TIME_WAIT avaient saturé les ports du poste et faussé le taux d’erreur (<code>C05-essai0-invalide-*</code>).</div>
+  </div>
+  <figure><img src="../captures/C05-b8-mesures-stable-degradee-decision.png" alt="Mesures">
+    <figcaption><b>Chantier 05 · image du build #8</b> — mesures des deux cas, seuil et décision ; mode exécuté : simulation locale du déploiement progressif.</figcaption></figure>
+</section>
+
+<!-- ===================== CHANTIER 06 ===================== -->
+<section class="page">
+  <p class="eyebrow">Chantier 06 · Exploitation · <span class="mode exe">exécuté</span></p>
+  <h2>Mesurer le délai et la fréquence</h2>
+  <div class="grid4">
+    <div><b>Modification</b><code>data/evenements_exemple.csv</code> (V1, V2, V3) ; <code>metriques.py</code> (délai = recette READY − commit ; fréquence = livraisons dans la période / durée) ; <code>export_evenements.py</code> (fin des builds via l’API Jenkins, dates de commit via <code>git log</code>, recettes du chantier 04) ; <code>runs_mesure.sh</code> et <code>comparer_runs.py</code> pour les runs avant/après.</div>
+    <div><b>Résultat attendu</b>Sur l’exemple : V2 = 13 min, V1 (build rouge) et V3 (recette en échec) exclues. Sur les événements réels : les seules versions livrées sont celles passées en recette READY.</div>
+    <div><b>Preuve observée</b>Exemple : V2 = 13,0 min, 1 livraison/jour. Réel (journée du 15/12) : b6 = 23,7 min, b8 = 3,7 min, médiane 13,7 min, 2 livraisons/jour ; les 15 autres builds sont exclus (non livrés). Avant/après : médiane 128,5 s (n = 3) contre 152,7 s (n = 3).</div>
+    <div><b>Interprétation</b>L’amélioration testée (stages 01 et 02 en parallèle) n’a pas réduit la durée sur ce poste à 4 CPU : le bloc d’intégration reste à ~46-51 s, chaque branche ralentissant. Elle n’est pas retenue et le pipeline revient au séquentiel. Limites : n = 3, caches chauds des deux côtés, bruit machine visible ; le délai réel de b8 est court car sa recette suit immédiatement le build.</div>
+  </div>
+  <figure><img src="../captures/C06-delai-frequence.png" alt="Délai et fréquence">
+    <figcaption><b>Chantier 06 · builds #1 à #18</b> — délai commit → recette et fréquence, sur le CSV d’exemple puis sur les événements réels exportés.</figcaption></figure>
+</section>
+
+<section class="page">
+  <figure><img src="../captures/C06-b11-b18-avant-apres.png" alt="Avant après">
+    <figcaption><b>Chantier 06 · builds #11-13 (avant) et #15, #16, #18 (après)</b> — durée totale et par stage ; contexte et état des caches notés ; build #17 écarté (échec réseau du checkout).</figcaption></figure>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Récapitulatif</p>
+  <h2>Les 6 captures obligatoires</h2>
+  <table>
+    <tr><th>#</th><th>Exigence de l’énoncé</th><th>Capture</th><th>Build / révision</th></tr>
+    <tr><td>1</td><td>Migration défectueuse en rouge, puis réussite</td><td><code>C01-b2-migration-rouge-detail</code>, <code>C01-b3-depotjdbcit-vert</code></td><td>#2 dd9674c → #3 d50c691</td></tr>
+    <tr><td>2</td><td>Contrat Pact en échec (champ <code>commit</code> manquant), promotion bloquée</td><td><code>C02-b4-pact-rouge-commit-manquant</code>, <code>C02-b4-console-promotion-bloquee</code></td><td>#4 ba5dab1</td></tr>
+    <tr><td>3</td><td>Image différente refusée avant promotion</td><td><code>C03-b7-refus-image-differente</code></td><td>#7 cdc1685</td></tr>
+    <tr><td>4</td><td>Retour à l’image précédente par Git</td><td><code>C04-revert-image-precedente</code></td><td>config 72e9580, image du build #6</td></tr>
+    <tr><td>5</td><td>Version dégradée interrompue</td><td><code>C05-b8-mesures-stable-degradee-decision</code></td><td>image du build #8</td></tr>
+    <tr><td>6</td><td>Délai, fréquence et comparaison avant/après</td><td><code>C06-delai-frequence</code>, <code>C06-b11-b18-avant-apres</code></td><td>#1 à #18</td></tr>
+  </table>
+  <p>Captures complémentaires : <code>C00-b1-build-reference-vert</code>, <code>C01-b2-stageview-rouge</code>, <code>C02-b5-pact-vert</code>,
+  <code>C01-C02-b1-b5-stageview</code>, <code>C03-b6-*</code>, <code>C04-rev1-rev2-revisions</code>. Toutes les légendes figurent dans
+  <code>docs/captures/legendes.md</code> ; aucune capture n’a dû être faite manuellement.</p>
+</section>
+
+<!-- ===================== SYNTHÈSE ===================== -->
+<section class="page">
+  <p class="eyebrow">Synthèse</p>
+  <h2>V1, V2 et V3</h2>
+  <table>
+    <tr><th>Version</th><th>Parcours observé</th><th>État final</th><th>Lien commit / build / digest</th></tr>
+    <tr><td>V1</td><td>Soumise en VERIFYING ; build en échec</td><td><span class="st ko">TO_FIX</span></td><td>Résultat de build lié au SHA de V1 ; aucun digest, aucun label. Exclue du délai de livraison.</td></tr>
+    <tr><td>V2</td><td>Build vert → image attestée autorisée (DEPLOYING, digest conservé) → recette : digest identique et <code>/health</code> ok</td><td><span class="st">READY</span> + <span class="st lab">Label</span></td><td>Label lié au SHA et au digest approuvé de V2 ; refusé tant que V2 n’est pas READY.</td></tr>
+    <tr><td>V3</td><td>Build vert → image autorisée → recette : digest observé différent / service en échec</td><td><span class="st ko">DEPLOY_FAILED</span></td><td>Aucun label possible ; le digest approuvé reste tracé pour l’analyse.</td></tr>
+  </table>
+  <h3>Correspondance avec la chaîne réelle</h3>
+  <table>
+    <tr><th>Étape du parcours</th><th>Preuve dans la chaîne Jenkins / recette</th></tr>
+    <tr><td>Build rouge → TO_FIX</td><td>Builds #2 (migration) et #4 (contrat) : promotion bloquée</td></tr>
+    <tr><td>Build vert → VERIFIED</td><td>Builds #3, #5, #6, #8 : tous les contrôles passent</td></tr>
+    <tr><td>Image attestée → DEPLOYING</td><td>Build #6 / #8 : digest attesté et accepté ; build #7 : image différente refusée</td></tr>
+    <tr><td>Recette → READY</td><td>Chantier 04 : image déclarée = image lancée, <code>/health</code> ok</td></tr>
+    <tr><td>Échec de recette → DEPLOY_FAILED</td><td>Démontré dans le modèle (V3) ; chantier 05 : candidate dégradée interrompue</td></tr>
+  </table>
+  <h3>Livrables du dépôt</h3>
+  <p>Sources et tests, <code>Jenkinsfile</code>, migrations Flyway, contrat Pact (généré dans <code>target/pacts</code>, archivé par Jenkins),
+  <code>Dockerfile</code>, manifestes <code>deploy/k8s</code>, scripts de mesure (<code>scripts/</code>), journaux et exports (<code>docs/preuves/</code>),
+  captures légendées (<code>docs/captures/</code>), README. Aucun identifiant ni jeton n’est stocké dans le dépôt.</p>
+</section>
+
+</body>
+</html>

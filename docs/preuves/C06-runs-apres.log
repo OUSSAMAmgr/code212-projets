@@ -1,0 +1,12 @@
+run apres 1/3 : commit 99699d1, build attendu #15
+build 15 termine : <result>SUCCESS</result>
+<result>SUCCESS</result>
+fatal: unable to access 'https://github.com/OUSSAMAmgr/code212-projets.git/': Could not resolve host: github.com
+apres 2/3 : d70df3f pousse, build attendu #16
+run apres 3/3 : commit 187ea26, build attendu #17
+build 17 termine : <result>FAILURE</result>
+<result>FAILURE</result>
+build #17 ecarte de la mesure : echec du git fetch vers GitHub (reseau), pas du pipeline
+run apres 3/3 : commit a91361e, build attendu #18
+build 18 termine : <result>SUCCESS</result>
+<result>SUCCESS</result>

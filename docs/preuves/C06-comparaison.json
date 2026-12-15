@@ -1,0 +1,130 @@
+{
+  "groupes": {
+    "avant": {
+      "n": 3,
+      "moyenne_s": 125.6,
+      "mediane_s": 128.5,
+      "min_s": 115.2,
+      "max_s": 133.2,
+      "ecart_type_s": 9.3
+    },
+    "apres": {
+      "n": 3,
+      "moyenne_s": 155.5,
+      "mediane_s": 152.7,
+      "min_s": 137.3,
+      "max_s": 176.4,
+      "ecart_type_s": 19.7
+    }
+  },
+  "gain_median_s": -24.2,
+  "mesures": [
+    {
+      "build": 11,
+      "statut": "SUCCESS",
+      "total_s": 128.5,
+      "etapes": {
+        "Checkout": 1.6,
+        "Tests unitaires et contrat consommateur": 32.7,
+        "Persistance PostgreSQL (chantier 01)": 31.3,
+        "Vérification Pact fournisseur (chantier 02)": 16.8,
+        "Image, SBOM et provenance (chantier 03)": 40.3,
+        "Vérification du digest avant promotion": 0.9,
+        "Proposition GitOps de recette (chantier 04)": 0.5,
+        "Promotion": 0.2
+      },
+      "etiquette": "avant",
+      "revision": "0fad4af"
+    },
+    {
+      "build": 12,
+      "statut": "SUCCESS",
+      "total_s": 133.2,
+      "etapes": {
+        "Checkout": 2.4,
+        "Tests unitaires et contrat consommateur": 35.7,
+        "Persistance PostgreSQL (chantier 01)": 33.7,
+        "Vérification Pact fournisseur (chantier 02)": 15.8,
+        "Image, SBOM et provenance (chantier 03)": 39.6,
+        "Vérification du digest avant promotion": 1.1,
+        "Proposition GitOps de recette (chantier 04)": 0.7,
+        "Promotion": 0.4
+      },
+      "etiquette": "avant",
+      "revision": "cc8c141"
+    },
+    {
+      "build": 13,
+      "statut": "SUCCESS",
+      "total_s": 115.2,
+      "etapes": {
+        "Checkout": 1.8,
+        "Tests unitaires et contrat consommateur": 35.6,
+        "Persistance PostgreSQL (chantier 01)": 33.6,
+        "Vérification Pact fournisseur (chantier 02)": 12.4,
+        "Image, SBOM et provenance (chantier 03)": 27.4,
+        "Vérification du digest avant promotion": 0.8,
+        "Proposition GitOps de recette (chantier 04)": 0.5,
+        "Promotion": 0.2
+      },
+      "etiquette": "avant",
+      "revision": "f4deb85"
+    },
+    {
+      "build": 15,
+      "statut": "SUCCESS",
+      "total_s": 137.3,
+      "etapes": {
+        "Checkout": 2.1,
+        "Tests unitaires et contrat consommateur": 39.9,
+        "Contrôles d’intégration (chantiers 01 et 02)": 0.3,
+        "Persistance PostgreSQL (chantier 01)": 46.3,
+        "Vérification Pact fournisseur (chantier 02)": 31.6,
+        "Image, SBOM et provenance (chantier 03)": 41.1,
+        "Vérification du digest avant promotion": 0.9,
+        "Proposition GitOps de recette (chantier 04)": 0.6,
+        "Promotion": 0.1
+      },
+      "etiquette": "apres",
+      "revision": "99699d1"
+    },
+    {
+      "build": 16,
+      "statut": "SUCCESS",
+      "total_s": 176.4,
+      "etapes": {
+        "Checkout": 3.6,
+        "Tests unitaires et contrat consommateur": 68.7,
+        "Contrôles d’intégration (chantiers 01 et 02)": 0.9,
+        "Persistance PostgreSQL (chantier 01)": 50.4,
+        "Vérification Pact fournisseur (chantier 02)": 33.3,
+        "Image, SBOM et provenance (chantier 03)": 42.9,
+        "Vérification du digest avant promotion": 1.5,
+        "Proposition GitOps de recette (chantier 04)": 0.7,
+        "Promotion": 0.1
+      },
+      "etiquette": "apres",
+      "revision": "d70df3f"
+    },
+    {
+      "build": 18,
+      "statut": "SUCCESS",
+      "total_s": 152.7,
+      "etapes": {
+        "Checkout": 1.8,
+        "Tests unitaires et contrat consommateur": 42.2,
+        "Contrôles d’intégration (chantiers 01 et 02)": 0.3,
+        "Persistance PostgreSQL (chantier 01)": 51.0,
+        "Vérification Pact fournisseur (chantier 02)": 31.9,
+        "Image, SBOM et provenance (chantier 03)": 52.2,
+        "Vérification du digest avant promotion": 1.7,
+        "Proposition GitOps de recette (chantier 04)": 0.5,
+        "Promotion": 0.2
+      },
+      "etiquette": "apres",
+      "revision": "a91361e"
+    }
+  ],
+  "contexte": "Jenkins local (Docker Desktop, 4 CPU, Jenkins limité à 1,5 Go), runs déclenchés un par un par commit vide, sans autre travail lancé en parallèle. Caches chauds dans les deux groupes : dépôt Maven ~/.m2 du conteneur Jenkins déjà rempli, image postgres:17-alpine et couches Docker présentes. Amélioration testée : stages PostgreSQL (01) et Pact fournisseur (02) exécutés en parallèle. Build #17 écarté (échec réseau du git fetch, pas du pipeline).",
+  "conclusion": "Conclusion : amélioration non retenue. Le bloc d'intégration dure 46-51 s en parallèle contre 47-50 s en séquentiel (31-34 s + 12-17 s) : les deux JVM Maven et le conteneur PostgreSQL se disputent les 4 CPU, chaque branche ralentit (Pact passe de ~15 s à ~32 s). Le total augmente aussi par la variabilité des autres stages (tests unitaires 40-69 s contre 33-36 s), signe de bruit machine ; avec n = 3, l'écart total n'est pas significatif, mais aucun gain n'apparaît sur le bloc modifié. Le pipeline revient à l'exécution séquentielle."
+}

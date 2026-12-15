@@ -1,0 +1,22 @@
+=== Événements réels (API Jenkins + git log + journal de recette C04), période = journée du 15/12 ===
+Période : 2026-12-15T00:00:00+01:00 -> 2026-12-16T00:00:00+01:00 (24.0 h)
+Version  Révision      État final     Livrée  Délai commit->recette
+b1       1ba7ef08981c  SUCCESS        non     exclue (non livrée)
+b2       dd9674c5ef5c  FAILURE        non     exclue (non livrée)
+b3       d50c691614a7  SUCCESS        non     exclue (non livrée)
+b4       ba5dab1ea4b9  FAILURE        non     exclue (non livrée)
+b5       e50667b20a23  SUCCESS        non     exclue (non livrée)
+b6       5592a88495c6  READY          oui     23.7 min
+b7       cdc16850006d  FAILURE        non     exclue (non livrée)
+b8       b8818a20374b  READY          oui     3.7 min
+b9       bae697c613fd  SUCCESS        non     exclue (non livrée)
+b10      3bb78c59b6bd  SUCCESS        non     exclue (non livrée)
+b11      0fad4af697e8  SUCCESS        non     exclue (non livrée)
+b12      cc8c14181b67  SUCCESS        non     exclue (non livrée)
+b13      f4deb856cf45  SUCCESS        non     exclue (non livrée)
+b14      3dae67ed8184  SUCCESS        non     exclue (non livrée)
+b15      99699d147b61  SUCCESS        non     exclue (non livrée)
+b16      d70df3f9910c  SUCCESS        non     exclue (non livrée)
+b18      a91361ea76b6  SUCCESS        non     exclue (non livrée)
+Délai médian : 13.7 min (échantillon : 2 version(s) livrée(s))
+Fréquence    : 2 livraison(s) sur la période, soit 2.0 par jour

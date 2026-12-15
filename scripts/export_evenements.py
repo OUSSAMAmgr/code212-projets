@@ -12,6 +12,7 @@ import datetime
 import json
 import os
 import subprocess
+import urllib.parse
 import urllib.request
 
 
@@ -37,7 +38,6 @@ def date_commit(sha):
 
 
 def main():
-    import urllib.parse  # noqa: F401 (utilisé par builds_jenkins)
     p = argparse.ArgumentParser()
     p.add_argument("--jenkins", default="http://127.0.0.1:8090")
     p.add_argument("--job", default="code212-projets")

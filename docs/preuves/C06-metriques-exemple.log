@@ -1,0 +1,8 @@
+=== Données d'exemple (data/evenements_exemple.csv), période = journée du 15/12 ===
+Période : 2026-12-15T00:00:00+01:00 -> 2026-12-16T00:00:00+01:00 (24.0 h)
+Version  Révision      État final     Livrée  Délai commit->recette
+V1       1a2b3c4d5e6f  FAILURE        non     exclue (non livrée)
+V2       2b3c4d5e6f7a  READY          oui     13.0 min
+V3       3c4d5e6f7a8b  DEPLOY_FAILED  non     exclue (non livrée)
+Délai médian : 13.0 min (échantillon : 1 version(s) livrée(s))
+Fréquence    : 1 livraison(s) sur la période, soit 1.0 par jour

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Chantier 06 — Délai commit → recette et fréquence de livraison</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#F5F6F2;color:#1B2433;margin:32px}
+h1{font-size:26px;margin:0 0 4px} .st{color:#4A5568;margin:0 0 20px;font-size:15px}
+h2{font-size:17px;margin:22px 0 8px;color:#0F7C70}
+pre{background:#0E1726;color:#E6ECF3;padding:16px 18px;border-radius:10px;font:14px/1.5 Consolas,monospace;
+white-space:pre-wrap;word-break:break-all;margin:0}
+.ok{color:#4FD1C1;font-weight:bold} .ko{color:#FF9B6A;font-weight:bold} .add{color:#7EE787} .del{color:#FF9B9B}
+</style></head><body><h1>Chantier 06 — Délai commit → recette et fréquence de livraison</h1><p class="st">Définitions : délai = horodatage de la recette READY − horodatage du commit de la révision ; seules les versions livrées (recette READY) entrent dans le calcul ; fréquence = livraisons dont la recette tombe dans la période / durée de la période (ici une journée).</p><h2>Validation sur le CSV d&#x27;exemple : V2 = 13 min, V1 et V3 exclues</h2><pre>=== Données d&#x27;exemple (data/evenements_exemple.csv), période = journée du 15/12 ===
+Période : 2026-12-15T00:00:00+01:00 -&gt; 2026-12-16T00:00:00+01:00 (24.0 h)
+Version  Révision      État final     Livrée  Délai commit-&gt;recette
+<span class="ko">V1       1a2b3c4d5e6f  FAILURE        non     exclue (non livrée)</span>
+<span class="ok">V2       2b3c4d5e6f7a  READY          oui     13.0 min</span>
+<span class="ko">V3       3c4d5e6f7a8b  DEPLOY_FAILED  non     exclue (non livrée)</span>
+Délai médian : 13.0 min (échantillon : 1 version(s) livrée(s))
+Fréquence    : 1 livraison(s) sur la période, soit 1.0 par jour</pre><h2>Mesure sur les événements réels exportés (docs/preuves/evenements.csv)</h2><pre>=== Événements réels (API Jenkins + git log + journal de recette C04), période = journée du 15/12 ===
+Période : 2026-12-15T00:00:00+01:00 -&gt; 2026-12-16T00:00:00+01:00 (24.0 h)
+Version  Révision      État final     Livrée  Délai commit-&gt;recette
+b1       1ba7ef08981c  SUCCESS        non     exclue (non livrée)
+<span class="ko">b2       dd9674c5ef5c  FAILURE        non     exclue (non livrée)</span>
+b3       d50c691614a7  SUCCESS        non     exclue (non livrée)
+<span class="ko">b4       ba5dab1ea4b9  FAILURE        non     exclue (non livrée)</span>
+b5       e50667b20a23  SUCCESS        non     exclue (non livrée)
+<span class="ok">b6       5592a88495c6  READY          oui     23.7 min</span>
+<span class="ko">b7       cdc16850006d  FAILURE        non     exclue (non livrée)</span>
+<span class="ok">b8       b8818a20374b  READY          oui     3.7 min</span>
+b9       bae697c613fd  SUCCESS        non     exclue (non livrée)
+b10      3bb78c59b6bd  SUCCESS        non     exclue (non livrée)
+b11      0fad4af697e8  SUCCESS        non     exclue (non livrée)
+b12      cc8c14181b67  SUCCESS        non     exclue (non livrée)
+b13      f4deb856cf45  SUCCESS        non     exclue (non livrée)
+b14      3dae67ed8184  SUCCESS        non     exclue (non livrée)
+b15      99699d147b61  SUCCESS        non     exclue (non livrée)
+b16      d70df3f9910c  SUCCESS        non     exclue (non livrée)
+b18      a91361ea76b6  SUCCESS        non     exclue (non livrée)
+Délai médian : 13.7 min (échantillon : 2 version(s) livrée(s))
+Fréquence    : 2 livraison(s) sur la période, soit 2.0 par jour</pre></body></html>
