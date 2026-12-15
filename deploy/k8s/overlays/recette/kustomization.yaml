@@ -1,12 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# Overlay de recette : généré par le build #8 après vérification du digest.
+# Overlay de recette : généré par le build #6 après vérification du digest.
 resources:
   - ../../base
 commonAnnotations:
-  code212/revision-applicative: "b8818a20374bf2419902c190107d4ccdc9049322"
-  code212/build: "8"
+  code212/revision-applicative: "5592a88495c6fe20874a1bdb250645e1fc0c7260"
+  code212/build: "6"
 images:
   - name: code212-projets
     newName: localhost:5000/code212-projets
-    digest: sha256:8d7798bc1cb50b9a6570f9af5d8575bbc223519407389f5cca321a4e9ff83f7d
+    digest: sha256:31a56d6feaaf768956e57d92744ebbafc9dda0193516476cfef24c20f6a22d70
