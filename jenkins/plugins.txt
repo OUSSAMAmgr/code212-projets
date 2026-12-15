@@ -1,0 +1,10 @@
+workflow-aggregator
+git
+junit
+coverage
+pipeline-stage-view
+pipeline-utility-steps
+htmlpublisher
+docker-workflow
+timestamper
+credentials-binding

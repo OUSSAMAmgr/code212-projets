@@ -7,6 +7,10 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
+import ma.uca.code212.soumissions.DemoParcours;
+import ma.uca.code212.soumissions.DepotMemoire;
+import ma.uca.code212.soumissions.ServiceSoumissions;
+import ma.uca.code212.soumissions.Soumission;
 
 public final class Application {
     private Application() {}
@@ -17,8 +21,18 @@ public final class Application {
         var debut = LocalDateTime.of(2026, 12, 15, 9, 0);
         service.reserver("CAM-01", "Equipe demo", debut, debut.plusHours(1));
 
-        var serveur = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        var soumissions = new ServiceSoumissions(new DepotMemoire());
+        DemoParcours.executer(soumissions);
+
+        String hote = System.getenv().getOrDefault("HOST", "127.0.0.1");
+        var serveur = HttpServer.create(new InetSocketAddress(hote, port), 0);
         serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
+        serveur.createContext("/soumissions", exchange -> {
+            var liste = soumissions.lister().stream()
+                .map(Soumission::toString)
+                .collect(Collectors.joining("\n", "", "\n"));
+            repondre(exchange, "/soumissions", liste);
+        });
         serveur.createContext("/materiels", exchange -> {
             var catalogue = service.catalogue().entrySet().stream()
                 .sorted(java.util.Map.Entry.comparingByKey())
@@ -33,7 +47,7 @@ public final class Application {
             repondre(exchange, "/reservations", liste);
         });
         serveur.start();
-        System.out.println("Code 212 : http://127.0.0.1:" + serveur.getAddress().getPort());
+        System.out.println("Code 212 : http://" + hote + ":" + serveur.getAddress().getPort());
     }
 
     private static void repondre(HttpExchange exchange, String route, String contenu)
